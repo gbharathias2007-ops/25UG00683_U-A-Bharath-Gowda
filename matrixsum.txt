@@ -1,0 +1,56 @@
+# Program (c): read two 2x2 matrices (a11,a12,a21,a22 then b11,b12,b21,b22),
+# compute their sum, print the result in the same order.
+# Local registers: 0=a11 1=a12 2=a21 3=a22 4=b11 5=b12 6=b21 7=b22
+# (sums are written back into registers 0-3 to save space)
+#
+# Java-like equivalent:
+#   int a11=read(), a12=read(), a21=read(), a22=read();
+#   int b11=read(), b12=read(), b21=read(), b22=read();
+#   int s11=a11+b11, s12=a12+b12, s21=a21+b21, s22=a22+b22;
+#   print(s11); print(s12); print(s21); print(s22);
+
+read
+istore 0
+read
+istore 1
+read
+istore 2
+read
+istore 3
+read
+istore 4
+read
+istore 5
+read
+istore 6
+read
+istore 7
+
+iload 0
+iload 4
+iadd
+istore 0        # s11
+
+iload 1
+iload 5
+iadd
+istore 1        # s12
+
+iload 2
+iload 6
+iadd
+istore 2        # s21
+
+iload 3
+iload 7
+iadd
+istore 3        # s22
+
+iload 0
+print
+iload 1
+print
+iload 2
+print
+iload 3
+print

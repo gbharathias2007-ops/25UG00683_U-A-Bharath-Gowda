@@ -1,0 +1,76 @@
+# Program (a): read 3 integers, find min and max, print them.
+# Local registers: 0=a  1=b  2=c  3=min  4=max
+#
+# Java-like equivalent:
+#   int a = read(); int b = read(); int c = read();
+#   int min = a, max = a;
+#   if (b < min) min = b;
+#   if (b > max) max = b;
+#   if (c < min) min = c;
+#   if (c > max) max = c;
+#   print(min); print(max);
+
+read
+istore 0
+read
+istore 1
+read
+istore 2
+
+iload 0
+istore 3          # min = a
+iload 0
+istore 4          # max = a
+
+# if (b < min) min = b
+iload 1
+iload 3
+isub
+iflt B_LT_MIN      # if b - min < 0, i.e. b < min
+ldc 0
+ifeq AFTER_B_MIN   # emulated goto (0 always == 0): skip the update
+B_LT_MIN:
+iload 1
+istore 3
+AFTER_B_MIN:
+
+# if (b > max) max = b
+iload 1
+iload 4
+isub
+ifgt B_GT_MAX
+ldc 0
+ifeq AFTER_B_MAX
+B_GT_MAX:
+iload 1
+istore 4
+AFTER_B_MAX:
+
+# if (c < min) min = c
+iload 2
+iload 3
+isub
+iflt C_LT_MIN
+ldc 0
+ifeq AFTER_C_MIN
+C_LT_MIN:
+iload 2
+istore 3
+AFTER_C_MIN:
+
+# if (c > max) max = c
+iload 2
+iload 4
+isub
+ifgt C_GT_MAX
+ldc 0
+ifeq AFTER_C_MAX
+C_GT_MAX:
+iload 2
+istore 4
+AFTER_C_MAX:
+
+iload 3
+print
+iload 4
+print
