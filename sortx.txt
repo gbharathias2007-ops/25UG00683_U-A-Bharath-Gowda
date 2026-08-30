@@ -1,0 +1,7 @@
+read
+read
+read
+sortx
+print
+print
+print
